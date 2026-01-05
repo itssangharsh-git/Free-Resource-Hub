@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Free Resource Hub 🌟</title>
+    <style>
+        /* - Styles remain consistent with your high-end UI */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4a9eff 0%, #0f7dff 30%, #0066ff 60%, #0052d4 100%);
+            color: #1d1d1f;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .mesh-gradient { position: fixed; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 0; opacity: 0.6; }
+        .gradient-blob { position: absolute; border-radius: 50%; filter: blur(100px); mix-blend-mode: multiply; animation: float-blob 20s ease-in-out infinite; }
+        .blob-1 { width: 600px; height: 600px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(173, 216, 255, 0.4)); top: -15%; left: -10%; }
+        .blob-2 { width: 500px; height: 500px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(135, 206, 250, 0.35)); top: 20%; right: -5%; animation-delay: 5s; }
+        @keyframes float-blob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(50px, -50px) scale(1.1); } 66% { transform: translate(-50px, 50px) scale(0.9); } }
+        #snowfall { position: fixed; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .snowflake { position: absolute; color: rgba(255, 255, 255, 0.95); font-size: 1.2em; animation: fall linear infinite; text-shadow: 0 0 15px rgba(255, 255, 255, 0.9); }
+        @keyframes fall { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 5% { opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0.4; } }
+        .container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 40px 20px 80px; }
+        .header { text-align: center; margin-bottom: 40px; }
+        .logo { font-size: 48px; font-weight: 900; color: rgba(255, 255, 255, 0.95); margin-bottom: 12px; text-shadow: 0 2px 12px rgba(255, 255, 255, 0.3); }
+        .tagline { font-size: 18px; color: rgba(255, 255, 255, 0.75); font-weight: 500; margin-bottom: 8px; }
+        .subtitle { font-size: 14px; color: rgba(255, 255, 255, 0.65); font-weight: 400; }
+        .search-box { max-width: 700px; margin: 30px auto; position: relative; }
+        .search-input { width: 100%; padding: 18px 28px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1)); backdrop-filter: blur(40px); border: 1.5px solid rgba(255, 255, 255, 0.3); border-radius: 28px; color: rgba(255, 255, 255, 0.95); font-size: 16px; outline: none; transition: all 0.3s ease; }
+        .search-input::placeholder { color: rgba(255, 255, 255, 0.6); }
+        .search-input:focus { border-color: rgba(255, 255, 255, 0.5); box-shadow: 0 8px 32px rgba(255, 255, 255, 0.2); }
+        .main-categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
+        .category-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.1)); backdrop-filter: blur(40px); border: 1.5px solid rgba(255, 255, 255, 0.3); border-radius: 24px; padding: 28px; cursor: pointer; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+        .category-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent); opacity: 1; }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3); border-color: rgba(255, 255, 255, 0.5); background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.15)); }
+        .category-icon { font-size: 48px; margin-bottom: 16px; display: block; filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3)); }
+        .category-name { font-size: 24px; font-weight: 700; color: rgba(255, 255, 255, 0.95); margin-bottom: 10px; position: relative; z-index: 1; }
+        .category-desc { font-size: 14px; color: rgba(255, 255, 255, 0.7); line-height: 1.6; position: relative; z-index: 1; }
+        .subcategory-badge { display: inline-block; padding: 4px 10px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.85); margin: 8px 4px 0 0; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); z-index: 1000; overflow-y: auto; padding: 20px; }
+        .modal-content { background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.95)); max-width: 1200px; margin: 40px auto; border-radius: 28px; padding: 40px; position: relative; box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3); }
+        .modal-close { position: absolute; top: 20px; right: 20px; font-size: 32px; cursor: pointer; color: #666; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; }
+        .modal-close:hover { background: rgba(0, 0, 0, 0.1); color: #000; }
+        .modal-header { margin-bottom: 30px; }
+        .modal-title { font-size: 36px; font-weight: 800; color: #1d1d1f; margin-bottom: 8px; }
+        .modal-subtitle { font-size: 16px; color: #666; }
+        .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 30px; }
+        .resource-item { background: linear-gradient(135deg, #ffffff, #f8fbff); border: 1px solid rgba(0, 102, 255, 0.15); border-radius: 16px; padding: 20px; transition: all 0.3s; cursor: pointer; }
+        .resource-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0, 102, 255, 0.15); border-color: rgba(0, 102, 255, 0.3); }
+        .resource-name { font-size: 18px; font-weight: 700; color: #0066ff; margin-bottom: 6px; }
+        .resource-desc { font-size: 13px; color: #666; line-height: 1.5; }
+        .section-header { font-size: 24px; font-weight: 800; color: #1d1d1f; margin: 30px 0 16px; padding-bottom: 10px; border-bottom: 2px solid rgba(0, 102, 255, 0.2); }
+        .back-top { position: fixed; bottom: 30px; right: 30px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.95)); backdrop-filter: blur(40px); border: 1.5px solid rgba(255, 255, 255, 0.5); border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); transition: all 0.3s; z-index: 100; font-size: 24px; }
+        .back-top:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2); }
+        @media (max-width: 768px) { .main-categories { grid-template-columns: 1fr; } .logo { font-size: 36px; } .modal-content { padding: 24px; } .resources-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="mesh-gradient"><div class="gradient-blob blob-1"></div><div class="gradient-blob blob-2"></div></div>
+    <div id="snowfall"></div>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">🌟 Free Resource Hub</h1>
+            <p class="tagline" Why pay when you can just make it happen for free?</p>
+            <p class="subtitle">Keep it simple. Keep it free.</p>
+        </header>
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search categories and resources...">
+        </div>
+        <div class="main-categories" id="mainCategories"></div>
+    </div>
+    <div class="back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">×</span>
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle"></div>
+                <div class="modal-subtitle" id="modalSubtitle"></div>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        try {
+            // Snowfall effect
+            const snowfallContainer = document.getElementById('snowfall');
+            const snowflakeChars = ['❄', '❅', '❆', '✻', '⛄', '❉'];
+            function createSnowflake() {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (10 + Math.random() * 8) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowfallContainer.appendChild(snowflake);
+                setTimeout(() => snowflake.remove(), 18000);
+            }
+            for (let i = 0; i < 50; i++) createSnowflake();
+            setInterval(createSnowflake, 400);
+
+            const categories = {
+                privacy: {
+                    icon: '🛡️',
+                    name: 'Ad-blocking / Privacy',
+                    desc: 'Block ads, trackers, and protect your privacy online',
+                    sections: {
+                        'Adblockers': [
+                            { name: 'uBlock Origin', url: 'https://ublockorigin.com/', desc: 'Best ad blocker' },
+                            { name: 'AdGuard', url: 'https://adguard.com/', desc: 'System-wide ad blocking' },
+                            { name: 'NextDNS', url: 'https://nextdns.io/', desc: 'Cloud DNS filtering' }
+                        ],
+                        'Privacy Tools': [
+                            { name: 'DuckDuckGo', url: 'https://duckduckgo.com/', desc: 'Private search' },
+                            { name: 'Signal', url: 'https://signal.org/', desc: 'Encrypted messaging' }
+                        ]
+                    }
+                },
+                ai: {
+                    icon: '🤖',
+                    name: 'Artificial Intelligence',
+                    desc: 'Comprehensive AI tools, Chatbots, Image Gen, and Models',
+                    sections: {
+                        'Popular Chatbots (LLMs)': [
+                            { name: 'ChatGPT', url: 'https://chat.openai.com/', desc: 'OpenAI Leading Chatbot' },
+                            { name: 'Claude', url: 'https://claude.ai/', desc: 'Anthropic AI (Natural Language)' },
+                            { name: 'Perplexity', url: 'https://perplexity.ai/', desc: 'AI Powered Search Engine' },
+                            { name: 'Copilot', url: 'https://copilot.microsoft.com/', desc: 'Microsoft GPT-4 Integration' },
+                            { name: 'Gemini', url: 'https://gemini.google.com/', desc: 'Google Advanced AI' },
+                            { name: 'HuggingChat', url: 'https://huggingface.co/chat/', desc: 'Open Source Models Chat' },
+                            { name: 'Mistral Chat', url: 'https://chat.mistral.ai/', desc: 'French Open Weight AI' },
+                            { name: 'Pi', url: 'https://pi.ai/', desc: 'Personal AI Assistant' },
+                            { name: 'Poe', url: 'https://poe.com/', desc: 'Access multiple models in one place' },
+                            { name: 'You.com', url: 'https://you.com/', desc: 'AI Search & Chat' }
+                        ],
+                        'Image Generators': [
+                            { name: 'Bing Image Creator', url: 'https://www.bing.com/images/create', desc: 'DALL-E 3 Free' },
+                            { name: 'Leonardo.ai', url: 'https://leonardo.ai/', desc: 'High quality artistic assets' },
+                            { name: 'Civitai', url: 'https://civitai.com/', desc: 'Model hosting and generation' },
+                            { name: 'Tensor.art', url: 'https://tensor.art/', desc: 'Free daily generations (SD)' },
+                            { name: 'SeaArt', url: 'https://www.seaart.ai/', desc: 'Robust AI Art Generator' },
+                            { name: 'Adobe Firefly', url: 'https://firefly.adobe.com/', desc: 'Creative GenAI Tools' },
+                            { name: 'Craiyon', url: 'https://www.craiyon.com/', desc: 'Basic free image generator' },
+                            { name: 'Scribble Diffusion', url: 'https://scribblediffusion.com/', desc: 'Turn sketches into AI art' }
+                        ],
+                        'Audio & Music': [
+                            { name: 'ElevenLabs', url: 'https://elevenlabs.io/', desc: 'Best Text-to-Speech Quality' },
+                            { name: 'Suno', url: 'https://suno.com/', desc: 'Full Song Generation' },
+                            { name: 'Udio', url: 'https://www.udio.com/', desc: 'High fidelity music generation' },
+                            { name: 'Riffusion', url: 'https://www.riffusion.com/', desc: 'Music generation from text' },
+                            { name: 'TextFX', url: 'https://textfx.withgoogle.com/', desc: 'AI Tools for Rappers/Writers' },
+                            { name: 'Vocal Remover', url: 'https://vocalremover.org/', desc: 'Separate Voice from Music' }
+                        ],
+                        'Video & Animation': [
+                            { name: 'RunwayML', url: 'https://runwayml.com/', desc: 'Professional Video AI Tools' },
+                            { name: 'Pika', url: 'https://pika.art/', desc: 'Text-to-Video generation' },
+                            { name: 'Luma Dream Machine', url: 'https://lumalabs.ai/dream-machine', desc: 'High quality video gen' }
+                        ],
+                        'Coding & Assistants': [
+                            { name: 'Phind', url: 'https://www.phind.com/', desc: 'AI Search for Developers' },
+                            { name: 'Replit', url: 'https://replit.com/', desc: 'IDE with AI Ghostwriter' },
+                            { name: 'Blackbox', url: 'https://www.blackbox.ai/', desc: 'Coding assistant' }
+                        ],
+                        'Detectors & Writers': [
+                            { name: 'GPTZero', url: 'https://gptzero.me/', desc: 'AI Content Detector' },
+                            { name: 'CopyLeaks', url: 'https://copyleaks.com/ai-content-detector', desc: 'Plagiarism & AI Detector' },
+                            { name: 'Quillbot', url: 'https://quillbot.com/', desc: 'Paraphraser & Grammar Checker' }
+                        ],
+                        'Directories': [
+                            { name: 'Futurepedia', url: 'https://www.futurepedia.io/', desc: 'Largest AI Tool Directory' },
+                            { name: 'Theres An AI For That', url: 'https://theresanaiforthat.com/', desc: 'AI Tool Search' }
+                        ]
+                    }
+                },
+                streaming: {
+                    icon: '🎬',
+                    name: 'Streaming',
+                    desc: 'The ultimate hub for Movies, TV Shows, and Live Content ',
+                    sections: {
+                        '⭐ Featured & Ad-Free': [
+                            { name: 'Rive', url: 'https://rivestream.org/', desc: 'Movies / TV / Auto-Next' },
+                            { name: 'CorsFlix', url: 'https://watch.corsflix.net', desc: 'Premium UI / Auto-Next' },
+                            { name: 'Aether', url: 'https://aether.mom/', desc: 'Clean interface / Auto-Next' },
+                            { name: 'XPrime', url: 'https://xprime.today/', desc: 'Extensive library / Auto-Next' },
+                            { name: 'VeloraTV', url: 'https://veloratv.ru/', desc: 'Fast movie streaming' },
+                            { name: 'FlickyStream', url: 'https://flickystream.ru/', desc: 'Reliable auto-next' },
+                            { name: 'Cinegram', url: 'https://cinegram.net/', desc: 'High quality links' },
+                            { name: 'SpenFlix', url: 'https://watch.spencerdevs.xyz/', desc: 'Curated media' }
+                        ],
+                        'Movies & TV Sites': [
+                            { name: 'AZMovies', url: 'https://azmovies.to/', desc: 'Old and new movies' },
+                            { name: 'PrimeWire', url: 'https://www.primewire.mov/', desc: 'Trusted streaming legacy' },
+                            { name: 'Cineb', url: 'https://cineb.world/', desc: 'Clean streaming experience' },
+                            { name: 'LookMovie', url: 'https://lookmovie.foundation/', desc: 'High definition quality' },
+                            { name: 'Soap2Day', url: 'https://soap2day.pe/', desc: 'Popular movie hub' },
+                            { name: 'BiliBili', url: 'https://www.bilibili.tv/', desc: 'Asian content focus' },
+                            { name: '123Movies', url: 'https://123movies.net/', desc: 'Classic streaming catalog' },
+                            { name: 'Solarmovie', url: 'https://solarmovie.pe/', desc: 'User-friendly interface' }
+                        ],
+                        'Live TV (IPTV)': [
+                            { name: 'DaddyLiveHD', url: 'https://daddylivehd.sx/', desc: 'Sports & Live TV' },
+                            { name: 'The TV App', url: 'https://thetvapp.to/', desc: 'US TV Channels' },
+                            { name: 'DLVP', url: 'https://dlvp.info/', desc: 'Global TV streams' },
+                            { name: 'Stream2Watch', url: 'https://www.stream2watch.tv/', desc: 'Live sports aggregator' },
+                            { name: 'USTVGO', url: 'https://ustvgo.tv/', desc: 'Free US television' },
+                            { name: 'LiveNetTV', url: 'https://www.livenettv.bz/', desc: 'Android-friendly streams' }
+                        ],
+                        'Sports Streaming': [
+                            { name: 'StreamEast', url: 'https://streameast.to/', desc: 'Premium sports streaming' },
+                            { name: 'Sportsurge', url: 'https://sportsurge.net/', desc: 'Aggregated sports links' },
+                            { name: 'CrackStreams', url: 'https://crackstreams.me/', desc: 'Live MMA and Boxing' },
+                            { name: 'MethStreams', url: 'https://methstreams.com/', desc: 'Reliable sports hub' },
+                            { name: 'FootyBite', url: 'https://footybite.com/', desc: 'International football links' },
+                            { name: 'Vipleague', url: 'https://www.vipleague.st/', desc: 'Every sport imaginable' }
+                        ],
+                        'Dramas & Foreign': [
+                            { name: 'DramaCool', url: 'https://dramacool.com.pa/', desc: 'Asian Dramas' },
+                            { name: 'KissAsian', url: 'https://kissasian.pe/', desc: 'Subtitled Asian series' },
+                            { name: 'Einthusan', url: 'https://einthusan.tv/', desc: 'South Asian (Indian) movies' },
+                            { name: 'Viki', url: 'https://www.viki.com/', desc: 'Legal volunteer subs' },
+                            { name: 'ViewAsian', url: 'https://viewasian.co/', desc: 'Popular Asian films' }
+                        ],
+                        'Media Tools': [
+                            { name: 'Stremio', url: 'https://www.stremio.com/', desc: 'Best unified media app' },
+                            { name: 'Kodi', url: 'https://kodi.tv/', desc: 'Home theater software' },
+                            { name: 'Plex', url: 'https://www.plex.tv/', desc: 'Personal media server' },
+                            { name: 'VLC Media Player', url: 'https://www.videolan.org/', desc: 'Play anything' }
+                        ]
+                    }
+                },
+                anime: {
+                    icon: '🌸',
+                    name: 'Anime',
+                    desc: 'The best sites for streaming and downloading anime',
+                    sections: {
+                        'Streaming Sites': [
+                            { name: 'AnimeKai', url: 'https://animekai.to/home', desc: 'Hard Subs / Dub / Auto-Next' },
+                            { name: 'Miruro', url: 'https://www.miruro.com/', desc: 'Hard Subs / Dub / Auto-Next' },
+                            { name: 'HiAnime', url: 'https://hianime.to/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'Anime Realms', url: 'https://www.animerealms.org/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'All Manga', url: 'https://allmanga.to/', desc: 'Sub / Dub' },
+                            { name: 'Animepahe', url: 'https://animepahe.si/', desc: 'Sub / Dub' },
+                            { name: 'KickAssAnime', url: 'https://kaa.to/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'Kuroiru', url: 'https://kuroiru.co/', desc: 'Multi-Site Anime Search' },
+                            { name: 'Anify', url: 'https://anify.to/', desc: 'Sub / Dub' },
+                            { name: 'Yenime', url: 'https://yenime.net/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: '123anime', url: 'https://123animes.ru/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'Kuudere', url: 'https://kuudere.to/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'JustAnime', url: 'https://justanime.to/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'AnimeHub', url: 'https://animehub.ac/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'Senshi', url: 'https://senshi.live/', desc: 'Sub / Dub / Auto-Next' },
+                            { name: 'KissAnime', url: 'https://kissanime.com.ru/', desc: 'Sub / Dub / Auto-Next' }
+                        ],
+                        'Donghua': [
+                            { name: 'AnimeXin', url: 'https://animexin.dev/', desc: 'Donghua / Sub' },
+                            { name: 'Lucifer Donghua', url: 'https://luciferdonghua.in/', desc: 'Donghua / Sub' },
+                            { name: 'LMANIME', url: 'https://lmanime.com/', desc: 'Donghua / Sub' },
+                            { name: 'CKSub', url: 'https://cksub.org/', desc: 'Donghua / Sub' }
+                        ],
+                        'Apps': [
+                            { name: 'AnymeX', url: 'https://anymex.vercel.app/', desc: 'Desktop Streaming App' },
+                            { name: 'Miru', url: 'https://miru.js.org/en/', desc: 'Desktop Streaming App' }
+                        ]
+                    }
+                },
+                gaming: {
+                    icon: '🎮',
+                    name: 'Gaming',
+                    desc: 'The best sites for game downloads, repacks, ROMs, and tools',
+                    sections: {
+                        'Direct Downloads': [
+                            { name: 'SteamRIP', url: 'https://steamrip.com/', desc: 'Pre-installed PC games' },
+                            { name: 'GOG-Games', url: 'https://gog-games.to/', desc: 'DRM-free GOG game library' },
+                            { name: 'OvalGames', url: 'https://www.ovalgames.com/', desc: 'Clean direct downloads' },
+                            { name: 'G4U', url: 'https://games4u.top/', desc: 'Clean scene releases' },
+                            { name: 'SteamUnlocked', url: 'https://steamunlocked.net/', desc: 'Pre-installed games' }
+                        ],
+                        'Repacks': [
+                            { name: 'FitGirl Repacks', url: 'https://fitgirl-repacks.site/', desc: 'Highly compressed game installers' },
+                            { name: 'DODI Repacks', url: 'https://dodi-repacks.site/', desc: 'Fast and compressed installers' },
+                            { name: 'ElAmigos', url: 'https://elamigos.site/', desc: 'Reliable scene repacks' },
+                            { name: 'KaOsKrew', url: 'https://kaoskrew.org/', desc: 'Ultra-compressed repacks' }
+                        ],
+                        'ROMs & Emulators': [
+                            { name: 'Myrient', url: 'https://myrient.erista.me/', desc: 'Massive ROM archive' },
+                            { name: 'Vimms Lair', url: 'https://vimm.net/', desc: 'The classic ROM preservation site' },
+                            { name: 'RomsPure', url: 'https://romspure.cc/', desc: 'Direct ROM downloads' },
+                            { name: 'Emulator Games', url: 'https://www.emulatorgames.net/', desc: 'Emulators and ROMs' }
+                        ],
+                        'Game Tools & Libraries': [
+                            { name: 'Playnite', url: 'https://playnite.link/', desc: 'Unified game library manager' },
+                            { name: 'SteamDB', url: 'https://steamdb.info/', desc: 'Steam database and statistics' },
+                            { name: 'PCGamingWiki', url: 'https://www.pcgamingwiki.com/', desc: 'Fixes for PC game issues' },
+                            { name: 'Nexus Mods', url: 'https://www.nexusmods.com/', desc: 'Largest game modding community' }
+                        ],
+                        'Online & Browser Gaming': [
+                            { name: 'Itch.io', url: 'https://itch.io/', desc: 'Indie game marketplace' },
+                            { name: 'Armor Games', url: 'https://armorgames.com/', desc: 'Classic browser games' },
+                            { name: 'CrazyGames', url: 'https://www.crazygames.com/', desc: 'Modern HTML5 web games' }
+                        ]
+                    }
+                },
+                downloading: {
+                    icon: '📥',
+                    name: 'Downloading',
+                    desc: 'Digital libraries, software sites, mobile apps, and file management',
+                    sections: {
+                        'Software Sites (PC)': [
+                            { name: 'FileCR', url: 'https://filecr.com/', desc: 'Largest software library for PC/Mac' },
+                            { name: 'GetIntoPC', url: 'https://getintopc.com/', desc: 'Direct downloads for software' },
+                            { name: 'Soft98', url: 'https://soft98.ir/', desc: 'Persian-based massive software hub' },
+                            { name: 'RuBoard', url: 'http://forum.ru-board.com/', desc: 'The OG of software forums' },
+                            { name: 'Sanet', url: 'https://sanet.st/', desc: 'General direct downloads and software' }
+                        ],
+                        'Books & Digital Libraries': [
+                            { name: 'Anna’s Archive', url: 'https://annas-archive.org/', desc: 'Largest shadow library of books/papers' },
+                            { name: 'Library Genesis (LibGen)', url: 'https://libgen.is/', desc: 'Scientific articles and books' },
+                            { name: 'Z-Library', url: 'https://z-lib.gs/', desc: 'Massive ebook database' },
+                            { name: 'PDF Drive', url: 'https://www.pdfdrive.com/', desc: 'Free PDF search engine' },
+                            { name: 'Project Gutenberg', url: 'https://www.gutenberg.org/', desc: '60,000+ free public domain ebooks' }
+                        ],
+                        'Mobile Apps (Android/iOS)': [
+                            { name: 'Mobilism', url: 'https://forum.mobilism.org/', desc: 'Huge collection of mobile apps/books' },
+                            { name: 'ApkMirror', url: 'https://www.apkmirror.com/', desc: 'Safe Android APK repository' },
+                            { name: 'LiteAPKs', url: 'https://liteapks.com/', desc: 'Modded Android apps and games' },
+                            { name: 'AppRaven', url: 'https://appraven.net/', desc: 'iOS app price tracker and community' },
+                            { name: 'F-Droid', url: 'https://f-droid.org/', desc: 'Open-source Android app store' }
+                        ],
+                        'Comics & Manga': [
+                            { name: 'ReadComicOnline', url: 'https://readcomiconline.li/', desc: 'Direct online comic reading' },
+                            { name: 'MangaDex', url: 'https://mangadex.org/', desc: 'Ad-free high quality manga' },
+                            { name: 'GetComics', url: 'https://getcomics.org/', desc: 'Direct download DC/Marvel/Indie' },
+                            { name: 'MangaFire', url: 'https://mangafire.to/', desc: 'Modern manga streaming UI' }
+                        ],
+                        'File Management Tools': [
+                            { name: 'JDownloader 2', url: 'https://jdownloader.org/', desc: 'Best automated downloader' },
+                            { name: 'Free Download Manager', url: 'https://www.freedownloadmanager.org/', desc: 'Fast, open-source downloader' },
+                            { name: 'Motrix', url: 'https://motrix.app/', desc: 'Full-featured, clean download manager' },
+                            { name: '7-Zip', url: 'https://www.7-zip.org/', desc: 'Best file archiver/extractor' }
+                        ]
+                    }
+                },
+                educational: {
+                    icon: '🎓',
+                    name: 'Educational',
+                    desc: 'A massive hub for courses, academic tools, languages, and digital libraries',
+                    sections: {
+                        'Learning Platforms': [
+                            { name: 'Coursera', url: 'https://www.coursera.org/', desc: 'University-level courses' },
+                            { name: 'edX', url: 'https://www.edx.org/', desc: 'Global online learning' },
+                            { name: 'Khan Academy', url: 'https://www.khanacademy.org/', desc: 'Free world-class education' },
+                            { name: 'MIT OCW', url: 'https://ocw.mit.edu/', desc: 'MIT course materials' },
+                            { name: 'Harvard Free Courses', url: 'https://pll.harvard.edu/catalog/free', desc: 'Free courses from Harvard' },
+                            { name: 'OpenYuma', url: 'https://openyuma.com/', desc: 'Community course aggregator' }
+                        ],
+                        'Academic Search & Tools': [
+                            { name: 'Google Scholar', url: 'https://scholar.google.com/', desc: 'Search academic papers' },
+                            { name: 'Sci-Hub', url: 'https://sci-hub.se/', desc: 'Access to research papers' },
+                            { name: 'Anna’s Archive', url: 'https://annas-archive.org/', desc: 'The largest shadow library' },
+                            { name: 'Z-Library', url: 'https://z-lib.gs/', desc: 'Digital book repository' },
+                            { name: 'Internet Archive', url: 'https://archive.org/', desc: 'Universal digital library' }
+                        ],
+                        'Computer Science & Coding': [
+                            { name: 'freeCodeCamp', url: 'https://www.freecodecamp.org/', desc: 'Learn coding for free' },
+                            { name: 'The Odin Project', url: 'https://www.theodinproject.com/', desc: 'Full stack curriculum' },
+                            { name: 'W3Schools', url: 'https://www.w3schools.com/', desc: 'Web dev tutorials' },
+                            { name: 'MDN Web Docs', url: 'https://developer.mozilla.org/', desc: 'Ultimate web documentation' },
+                            { name: 'CS50', url: 'https://cs50.harvard.edu/x/', desc: 'Harvard\'s intro to CS' }
+                        ],
+                        'Language Learning': [
+                            { name: 'Duolingo', url: 'https://www.duolingo.com/', desc: 'Gamified language learning' },
+                            { name: 'Memrise', url: 'https://www.memrise.com/', desc: 'Flashcard language learning' },
+                            { name: 'Anki', url: 'https://apps.ankiweb.net/', desc: 'Spaced repetition system' },
+                            { name: 'Clozemaster', url: 'https://www.clozemaster.com/', desc: 'Learning through context' },
+                            { name: 'Language Transfer', url: 'https://www.languagetransfer.org/', desc: 'Free audio courses' }
+                        ],
+                        'Science & Math': [
+                            { name: 'Wolfram Alpha', url: 'https://www.wolframalpha.com/', desc: 'Computational engine' },
+                            { name: 'Brilliant', url: 'https://brilliant.org/', desc: 'Interactive STEM learning' },
+                            { name: 'PhET Simulations', url: 'https://phet.colorado.edu/', desc: 'Science/Math sims' },
+                            { name: 'Desmos', url: 'https://www.desmos.com/', desc: 'Online graphing calculator' }
+                        ],
+                        'Documentaries & History': [
+                            { name: 'Documentary Heaven', url: 'https://documentaryheaven.com/', desc: 'Free documentaries' },
+                            { name: 'Top Documentary Films', url: 'https://topdocumentaryfilms.com/', desc: 'Curated docs' },
+                            { name: 'MagellanTV', url: 'https://www.magellantv.com/', desc: 'High quality history/science' },
+                            { name: 'World Digital Library', url: 'https://www.loc.gov/collections/world-digital-library/about-this-collection/', desc: 'Global history archives' }
+                        ]
+                    }
+                }
+            };
+
+            function renderCategories() {
+                const container = document.getElementById('mainCategories');
+                container.innerHTML = Object.keys(categories).map(key => {
+                    const cat = categories[key];
+                    return `
+                        <div class="category-card" onclick="openCategory('${key}')">
+                            <span class="category-icon">${cat.icon}</span>
+                            <div class="category-name">${cat.name}</div>
+                            <div class="category-desc">${cat.desc}</div>
+                            <span class="subcategory-badge">${Object.keys(cat.sections).length} sections</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.openCategory = function(catKey) {
+                const cat = categories[catKey];
+                document.getElementById('modalTitle').textContent = cat.icon + ' ' + cat.name;
+                document.getElementById('modalSubtitle').textContent = cat.desc;
+                let html = '';
+                Object.keys(cat.sections).forEach(sectionName => {
+                    html += `<div class="section-header">${sectionName}</div>`;
+                    html += '<div class="resources-grid">';
+                    cat.sections[sectionName].forEach(resource => {
+                        html += `
+                            <div class="resource-item" onclick="window.open('${resource.url}', '_blank')">
+                                <div class="resource-name">${resource.name}</div>
+                                <div class="resource-desc">${resource.desc}</div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                });
+                document.getElementById('modalBody').innerHTML = html;
+                document.getElementById('modal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+
+            window.closeModal = function() {
+                document.getElementById('modal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.style.display = card.textContent.toLowerCase().includes(term) ? 'block' : 'none';
+                });
+            });
+
+            document.getElementById('modal').addEventListener('click', (e) => {
+                if (e.target.id === 'modal') closeModal();
+            });
+
+            renderCategories();
+
+        } catch (error) {
+            console.error(error);
+        }
+    </script>
+</body>
+</html>
